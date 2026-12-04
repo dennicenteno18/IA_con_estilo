@@ -1,0 +1,72 @@
+name: Actualizar estadisticas Pink Tech
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 9 * * *'
+permissions:
+  contents: write
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generar tarjeta de datos publicos
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_USER: ${{ github.repository_owner }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, collections, datetime, html
+          from pathlib import Path
+          user=os.environ['GH_USER']
+          def call(url, data=None):
+              req=urllib.request.Request(url, data=json.dumps(data).encode() if data else None, headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json','User-Agent':'Pink-Tech-README'})
+              with urllib.request.urlopen(req,timeout=30) as r: return json.load(r)
+          query='''query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount contributionLevel}}}}}}'''
+          response=call('https://api.github.com/graphql',{'query':query,'variables':{'login':user}})
+          if response.get('errors'): raise RuntimeError(str(response['errors']))
+          cal=response['data']['user']['contributionsCollection']['contributionCalendar']
+          repos=[]
+          page=1
+          while True:
+              batch=call(f'https://api.github.com/users/{user}/repos?type=owner&per_page=100&page={page}')
+              repos.extend(r for r in batch if not r['private'])
+              if len(batch)<100: break
+              page+=1
+          langs=collections.Counter()
+          for r in repos:
+              if not r['fork'] and r['name'].lower()!=user.lower(): langs.update(call(r['languages_url']))
+          out=['<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340">','<g font-family="Arial, sans-serif" fill="#65204D">']
+          def rect(x,y,w,h,c,rx=8): out.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{c}"/>')
+          def text(x,y,s,size=15,bold=False): out.append(f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{700 if bold else 400}">{html.escape(str(s))}</text>')
+          rect(0,0,440,164,'#FCE6EF',15);rect(450,0,450,164,'#F5E4FA',15);rect(0,174,900,166,'#FCE6EF',15)
+          text(20,29,'Estadísticas públicas',20,True);text(470,29,'Lenguajes más utilizados',20,True)
+          for i,(label,val) in enumerate([('Repositorios',len(repos)),('Estrellas',sum(r['stargazers_count'] for r in repos)),('Forks',sum(r['forks_count'] for r in repos)),('Contribuciones*',cal['totalContributions'])]):
+              x=20+(i%2)*210;y=64+(i//2)*55;text(x,y,val,23,True);text(x,y+19,label,13)
+          total=sum(langs.values())
+          if not total: text(470,66,'Sin lenguajes públicos disponibles',14)
+          else:
+              top=langs.most_common(4)
+              remainder=total-sum(v for _,v in top)
+              if remainder: top.append(('Otros',remainder))
+              for i,(name,val) in enumerate(top):
+                  y=53+i*21;p=val/total;text(470,y,name,12);rect(620,y-10,194,8,'#E8D4EA',4);rect(620,y-10,max(1,194*p),8,['#E75A96','#AA67CA','#F68B85','#8D85D9','#C8A9C7'][i],4);text(824,y,f'{p:.1%}',12)
+          text(20,204,'Actividad de GitHub',20,True)
+          colors={'NONE':'#F4D8E6','FIRST_QUARTILE':'#F2B0CD','SECOND_QUARTILE':'#E980B2','THIRD_QUARTILE':'#D54F91','FOURTH_QUARTILE':'#A92769'}
+          for x,w in enumerate(cal['weeks']):
+              for d in w['contributionDays']:
+                  weekday=(datetime.date.fromisoformat(d['date']).weekday()+1)%7
+                  rect(90+x*14,215+weekday*14,11,11,colors.get(d['contributionLevel'],'#F4D8E6'),2)
+          text(20,326,'*Último año; datos visibles para el token. Lenguajes: bytes en repositorios públicos propios, sin forks ni perfil.',11)
+          out.append('</g></svg>')
+          Path('stats.svg').write_text(''.join(out),encoding='utf-8')
+          PY
+      - name: Guardar tarjeta
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add stats.svg
+          if ! git diff --cached --quiet; then
+            git commit -m 'Actualizar estadísticas Pink Tech'
+            git push
+          fi
