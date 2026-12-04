@@ -20,7 +20,7 @@
 ## 💻 Tecnologías y aprendizaje
 
 [![GitHub](https://img.shields.io/badge/GitHub-D54F91?style=for-the-badge&logo=github&logoColor=white)](https://github.com/dennicenteno18)
-[![Inteligencia Artificial](https://img.shields.io/badge/Inteligencia_Artificial-AA67CA?style=for-the-badge)](https://www.ibm.com/es-es/think/topics/artificial-intelligence)
+[![Inteligencia Artificial](https://img.shields.io/badge/Inteligencia_Artificial-AA67CA?style=for-the-badge)](https://miguelevangelista.gitbook.io/notas-de-redes-neuronales)
 
 ## 📂 Mis proyectos
 
