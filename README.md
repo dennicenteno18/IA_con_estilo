@@ -9,7 +9,7 @@
 
 📊 Estudiante de Ciencia de Datos para Negocios
 
-💻 Trabajando con Python, SQL, estadística inferencial y redes neuronales
+💻 Trabajando con Python, SQL, estadística diferencial y redes neuronales
 
 🧩 Interesada en sistemas complejos, análisis financiero e innovación con impacto local
 
