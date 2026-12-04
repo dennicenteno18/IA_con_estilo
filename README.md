@@ -19,7 +19,6 @@
 
 ## 💻 Tecnologías y aprendizaje
 
-![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white)
 ![GitHub](https://img.shields.io/badge/GitHub-D54F91?style=for-the-badge&logo=github&logoColor=white)
 ![IA](https://img.shields.io/badge/Inteligencia_Artificial-AA67CA?style=for-the-badge)
 
