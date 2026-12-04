@@ -19,13 +19,8 @@
 
 ## 💻 Tecnologías y aprendizaje
 
-
-[![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white)](https://jupyter.org/)
-
 [![GitHub](https://img.shields.io/badge/GitHub-D54F91?style=for-the-badge&logo=github&logoColor=white)](https://github.com/dennicenteno18)
-
 [![Inteligencia Artificial](https://img.shields.io/badge/Inteligencia_Artificial-AA67CA?style=for-the-badge)](https://www.ibm.com/es-es/think/topics/artificial-intelligence)
-
 
 ## 📂 Mis proyectos
 
@@ -45,9 +40,7 @@
 <div align="center">
 
 [![GitHub](https://img.shields.io/badge/Mi_GitHub-D54F91?style=for-the-badge&logo=github&logoColor=white)](https://github.com/dennicenteno18)
-
 [![Correo](https://img.shields.io/badge/Contáctame-F080A0?style=for-the-badge&logo=gmail&logoColor=white)](mailto:denni.centeno18@gmail.com)
-
 [![Google Colab](https://img.shields.io/badge/Google_Colab-AA67CA?style=for-the-badge&logo=googlecolab&logoColor=white)](https://colab.research.google.com/)
 
 </div>
