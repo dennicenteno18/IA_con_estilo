@@ -7,9 +7,15 @@
 
 ## 🌸 Sobre mí
 
-Estudiante de Ciencia de Datos para Negocios 📊 | Python, bases de datos y modelos de ML | Resolviendo problemas con datos y sistemas complejos.
+📊 Estudiante de Ciencia de Datos para Negocios
 
-✨ Lo importante es intentarlo, aunque no salga perfecto.
+💻 Trabajando con Python, SQL, estadística inferencial y redes neuronales
+
+🧩 Interesada en sistemas complejos, análisis financiero e innovación con impacto local
+
+🌱 En constante aprendizaje, construyendo proyectos paso a paso
+
+🫰 Lo importante es intentarlo, aunque no salga perfecto.
 
 ## 💻 Tecnologías y aprendizaje
 
