@@ -7,7 +7,7 @@
 
 ## 🌸 Sobre mí
 
-Soy Mariana Dennis García Centeno, estudiante de inteligencia artificial. Aquí comparto mis tareas, prácticas y proyectos de la UCA IA.
+Estudiante de Ciencia de Datos para Negocios 📊 | Python, bases de datos y modelos de ML | Resolviendo problemas con datos y sistemas complejos.
 
 ✨ Lo importante es intentarlo, aunque no salga perfecto.
 
