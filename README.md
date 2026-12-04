@@ -29,6 +29,6 @@ Soy Mariana Dennis García Centeno, estudiante de inteligencia artificial. Aquí
 
 <img src="./stats.svg" width="100%" alt="Estadísticas actualizadas de GitHub"/>
 
-<img src="./footer_corregido.png" width="100%" alt="Gracias por visitar mi perfil"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rounded&color=0:FCE6EF,50:F8C8DC,100:E8C5F5&height=160&section=footer&text=%C2%A1Gracias%20por%20visitar%20mi%20perfil!&fontSize=35&fontColor=70204F&fontAlignY=35&desc=Siempre%20aprendiendo,%20creando%20y%20explorando%20nuevas%20ideas%20con%20tecnolog%C3%ADa.&descSize=19&descAlignY=65" alt="Gracias por visitar mi perfil"/>
 
 </div>
